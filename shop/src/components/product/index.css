@@ -1,0 +1,49 @@
+.box-element{
+    box-shadow: hsl(0, 0%, 80%) 0 0 16px;
+    background-color: #fff;
+    border-radius: 4px;
+    padding: 10px;
+    margin: auto;
+    margin-bottom: 5%;
+}
+
+/* .product-img{
+    height: 60%;
+    width: 100%;
+    padding: 10px;
+} */
+
+.col-lg-4, .col-lg-6, .col-lg-8, .col-lg-12{
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+.box-element-product {
+    box-shadow: 0 0 16px hsla(0, 0%, 80%, 0.6); /* Subtle shadow with opacity */
+    background-color: #fff;
+    border-radius: 4px;
+    padding: 10px;
+    margin: auto;
+    margin-bottom: 5%;
+    transition: transform 0.2s ease-in-out; /* Add hover animation */
+}
+
+.box-element-product:hover {
+    transform: translateY(-5px); /* Add hover effect to lift the card */
+}
+
+.product-img {
+    height: 60%;
+    width: 100%;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.product-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Prevents image distortion and maintains aspect ratio */
+    border-radius: 4px;
+}

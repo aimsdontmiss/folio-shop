@@ -1,0 +1,73 @@
+services:
+
+  backend:
+    build:
+      context: ./src
+    command: gunicorn read2.wsgi:application --bind 0.0.0.0:8000
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./src/.env
+    networks:
+      - app-network
+    volumes:
+      - ./src:/django
+      - media_vol:/django/media
+      - static_vol:/django/static
+      - /var/log/django:/var/log/django
+    restart: always
+
+  frontend:
+    build:
+      context: ./shop
+    volumes:
+      - react_build:/react/dist
+    command: npm run build
+    networks:
+      - app-network
+
+  nginx:
+    build:
+      context: ./nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - react_build:/var/www/react
+      - /var/www/certbot
+      - ssl_certs:/etc/letsencrypt
+      - media_vol:/django/media
+      - static_vol:/django/static
+      - /var/log/nginx:/var/log/nginx
+    networks:
+      - app-network
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+    restart: always
+
+  stripe-cli:
+    image: stripe/stripe-cli
+    volumes:
+      - ./stripe:/root/.config/stripe
+    environment:
+      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}
+      - STRIPE_SIGNING_SECRET=${STRIPE_SIGNING_SECRET}
+    command: ["listen", "--forward-to=https://reedtodigest.com/api/stripe-webhook/"]
+    depends_on:
+      - backend
+    env_file:
+      - ./src/.env 
+    networks:
+      - app-network
+
+volumes:
+  react_build:
+  ssl_certs:
+  media_vol:
+  static_vol:
+
+networks:
+  app-network:
+    driver: bridge
+

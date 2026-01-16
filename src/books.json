@@ -1,0 +1,38 @@
+[
+    {
+        "id": 1,
+        "title": "Hamlet",
+        "author": "William Shakespeare",
+        "price": "13.96",
+        "summary": "Set in Denmark, the play depicts Prince Hamlet and his attempts to exact revenge against his uncle, Claudius, who has murdered Hamlet's father in order to seize his throne and marry Hamlet's mother. Hamlet is considered among the \"most powerful and influential tragedies in the English language\", with a story capable of \"seemingly endless retelling and adaptation by others\".",
+        "featured": false,
+        "inv": 5,
+        "image": "/media/products/Hamlet/Hamlet_5vII07x.jpg",
+        "digital": false,
+        "imageUrl": "/media/products/Hamlet/Hamlet_5vII07x.jpg"
+    },
+    {
+        "id": 2,
+        "title": "Othello",
+        "author": "William Shakespeare",
+        "price": "21.97",
+        "summary": "Set in Venice and Cyprus, the play depicts the Moorish military commander Othello as he is manipulated by his ensign, Iago, into suspecting his wife Desdemona of infidelity. Othello is widely considered one of Shakespeare's greatest works and is usually classified among his major tragedies alongside Macbeth, King Lear, and Hamlet.",
+        "featured": false,
+        "inv": 5,
+        "image": "/media/products/Othello/Othello_6fVhYAm.jpg",
+        "digital": false,
+        "imageUrl": "/media/products/Othello/Othello_6fVhYAm.jpg"
+    },
+    {
+        "id": 3,
+        "title": "Macbeth",
+        "author": "William Shakespeare",
+        "price": "10.99",
+        "summary": "A brave Scottish general named Macbeth receives a prophecy from a trio of witches that one day he will become King of Scotland. Consumed by ambition and spurred to action by his wife, Macbeth murders King Duncan and takes the Scottish throne for himself. He is then racked with guilt and paranoia. Forced to commit more and more murders to protect himself from enmity and suspicion, he soon becomes a tyrannical ruler. The bloodbath and consequent civil war swiftly take Macbeth and Lady Macbeth into the realms of madness and death.",
+        "featured": false,
+        "inv": 5,
+        "image": "/media/products/Macbeth/Macbeth_OoD4UI9.jpg",
+        "digital": false,
+        "imageUrl": "/media/products/Macbeth/Macbeth_OoD4UI9.jpg"
+    }
+]
